@@ -1,4 +1,5 @@
 import { EraCompare, RouteExplorer, SiteMotion, TopicExplorer } from "./interactive";
+import Image from "next/image";
 
 const navItems = [
   ["沿革", "#story"],
@@ -49,6 +50,8 @@ const stories = [
     title: "开元路：弯进日常的城市年轮",
     text: "从鹭江道蜿蜒至厦禾路，700多米的开元路并不笔直。骑楼下层遮阳避雨，常见“前店后坊、楼上居住”的格局；土地公祖巷、暗迷巷、南猪行巷等支巷，又把商业、手艺与民间传说层层叠入街区。",
     image: "/images/kaiyuan-road.webp",
+    width: 1024,
+    height: 768,
     alt: "开元路街景",
     source: "厦门史志网 ·《开元路：市政建设开先河》",
     href: "https://xm.fjdsfzw.org.cn/2024-11-20/content_152918.html",
@@ -59,6 +62,8 @@ const stories = [
     title: "筼筜港：从渔火到城市会客厅",
     text: "筼筜原是深入厦门岛的天然古港湾。20世纪70年代筑堤后成为筼筜湖，也曾因水体交换受阻而污染。持续治理让湖湾重新成为白鹭栖息、居民漫步的公共空间，也留下厦门生态治理的代表性样本。",
     image: "/images/yundang-skyline.webp",
+    width: 500,
+    height: 302,
     alt: "筼筜湖与厦门城市天际线",
     source: "厦门史志网 ·《从筼筜港到筼筜湖》",
     href: "https://xm.fjdsfzw.org.cn/2020-08-11/content_95103.html",
@@ -69,6 +74,8 @@ const stories = [
     title: "虎溪岩：月色、石刻与一段铁轨",
     text: "“虎溪夜月”是旧时厦门大八景之一。今天，从虎溪岩延伸的道路与铁路文化公园相接，山岩、摩崖石刻、寺院和旧铁轨在同一条步行线上相遇。",
     image: "/images/tiger-road.webp",
+    width: 1200,
+    height: 1600,
     alt: "虎溪岩路铁路文化公园段",
     source: "厦门史志网 ·《虎溪岩路：夜月能啸秋风回》",
     href: "https://xm.fjdsfzw.org.cn/2025-05-27/content_158993.html",
@@ -187,11 +194,26 @@ export default function Home() {
 
         <div className="hero-visual" aria-label="开元地方影像拼贴" data-reveal>
           <figure className="photo photo-main">
-            <img src="/images/arcade.webp" alt="开元路骑楼廊道" width="1184" height="1578" />
+            <Image
+              src="/images/arcade.webp"
+              alt="开元路骑楼廊道"
+              width="1080"
+              height="1439"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
             <figcaption>骑楼下的日常 · 开元路</figcaption>
           </figure>
           <figure className="photo photo-small">
-            <img src="/images/yundang-history.webp" alt="1954年围海造田前的筼筜港历史照片" width="500" height="173" />
+            <Image
+              src="/images/yundang-history.webp"
+              alt="1954年围海造田前的筼筜港历史照片"
+              width="500"
+              height="176"
+              loading="eager"
+              decoding="async"
+            />
             <figcaption>筼筜港 · 1954</figcaption>
           </figure>
           <div className="code-stamp" aria-hidden="true">
@@ -264,7 +286,14 @@ export default function Home() {
             {stories.map((story) => (
               <article className="story-card" key={story.index} data-reveal>
                 <figure>
-                  <img src={story.image} alt={story.alt} loading="lazy" />
+                  <Image
+                    src={story.image}
+                    alt={story.alt}
+                    width={story.width}
+                    height={story.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <figcaption>{story.source}</figcaption>
                 </figure>
                 <div className="story-copy">
@@ -297,7 +326,14 @@ export default function Home() {
 
         <section className="section texture-section" aria-labelledby="texture-title">
           <div className="texture-image" data-reveal>
-            <img src="/images/baijia-village.webp" alt="百家村街区树荫下的街道" loading="lazy" />
+            <Image
+              src="/images/baijia-village.webp"
+              alt="百家村街区树荫下的街道"
+              width="1080"
+              height="1439"
+              loading="lazy"
+              decoding="async"
+            />
             <span>百家村街巷 · 今貌</span>
           </div>
           <div className="texture-copy" data-reveal>

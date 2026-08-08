@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
 
 const topics = [
   {
@@ -118,8 +119,8 @@ const routes = [
 ];
 
 export function SiteMotion() {
-  const [showTop, setShowTop] = useState(false);
   const frame = useRef<number | null>(null);
+  const topButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -164,7 +165,7 @@ export function SiteMotion() {
       root.style.setProperty("--hero-copy-shift", `${Math.min(window.scrollY * 0.075, 42)}px`);
       root.style.setProperty("--hero-photo-shift", `${Math.min(window.scrollY * 0.04, 28)}px`);
       document.querySelector(".site-header")?.classList.toggle("is-scrolled", window.scrollY > 36);
-      setShowTop(window.scrollY > 700);
+      topButton.current?.toggleAttribute("data-visible", window.scrollY > 700);
     };
 
     const onScroll = () => {
@@ -189,8 +190,8 @@ export function SiteMotion() {
     <>
       <div className="reading-progress" aria-hidden="true"><span /></div>
       <button
+        ref={topButton}
         className="back-to-top"
-        data-visible={showTop || undefined}
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="返回页面顶部"
@@ -262,9 +263,24 @@ export function EraCompare() {
   return (
     <div className="era-compare" style={compareStyle} data-reveal>
       <div className="compare-stage">
-        <img className="compare-modern" src="/images/yundang-skyline.webp" alt="治理后的筼筜湖与城市空间" />
+        <Image
+          className="compare-modern"
+          src="/images/yundang-skyline.webp"
+          alt="治理后的筼筜湖与城市空间"
+          width="500"
+          height="302"
+          loading="lazy"
+          decoding="async"
+        />
         <div className="compare-historic" aria-hidden="true">
-          <img src="/images/yundang-history.webp" alt="" />
+          <Image
+            src="/images/yundang-history.webp"
+            alt=""
+            width="500"
+            height="176"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="compare-divider" aria-hidden="true"><span>↔</span></div>
         <span className="compare-label old">1954 · 筼筜港</span>
