@@ -10,6 +10,18 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # ESLint 10 is not yet supported by the latest react/a11y plugins.
+      - dependency-name: eslint
+        versions:
+          - ">=10.0.0 <11.0.0"
+      - dependency-name: "@eslint/js"
+        versions:
+          - ">=10.0.0 <11.0.0"
+      # typescript-eslint 8 currently supports TypeScript versions below 6.1.
+      - dependency-name: typescript
+        versions:
+          - ">=7.0.0 <8.0.0"
 
   - package-ecosystem: github-actions
     directory: /
