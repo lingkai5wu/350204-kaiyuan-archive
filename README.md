@@ -38,7 +38,7 @@ npm run dev
 npm run check
 ```
 
-该命令会依次执行 ESLint、TypeScript 检查和生产构建。`next build` 完成后，静态文件位于 `out/`。
+该命令会依次执行 ESLint、TypeScript 检查、生产构建和静态输出测试。`next build` 完成后，静态文件位于 `out/`。
 
 ## 部署到 Vercel
 
